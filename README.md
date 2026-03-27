@@ -1,17 +1,20 @@
-# PW 1 — Real-World Search Algorithms
+# TP 1 — Real-World Search Algorithms
 ## Shortest Path in the Constantine Road Network
+
+Implementation of BFS, UCS, and A* search algorithms for pathfinding in real-world road networks using OpenStreetMap data.
 
 ---
 
 ## Project Structure
 
 ```
-ai_tp1/
-├── bfs.py       ← Breadth-First Search module
-├── ucs.py       ← Uniform Cost Search module
-├── astar.py     ← A* Search module
-├── main.py      ← Entry point: graph loading, experiments, visualisation
-├── output/      ← Generated PNG visualisations (auto-created)
+tp1/
+├── bfs.py       ← Breadth-First Search implementation
+├── ucs.py       ← Uniform Cost Search implementation  
+├── astar.py     ← A* Search with Haversine heuristic
+├── main.py      ← Main script: downloads graph, runs experiments, generates visualizations
+├── output/      ← Generated PNG visualizations (auto-created by location pairs)
+├── cache/       ← OSMnx cache directory (auto-created)
 └── README.md
 ```
 
@@ -94,24 +97,41 @@ Haversine straight-line distance in metres.
 
 ---
 
-## City Pairs Tested
+## Test Cases
 
-1. Constantine city centre → El Khroub  
-2. Hamma Bouziane → Ain Smara  
-3. Zighout Youcef → Didouche Mourad  
-4. Ibn Badis → Ali Mendjeli  
-5. Bekira → Sidi Mabrouk  
+The script automatically selects **5 random node pairs** across Constantine and performs reverse geocoding via Nominatim to generate human-readable location names. Each run produces different pairs for varied testing.
 
 ---
 
 ## Output
 
-Each experiment produces:
-- `BFS_start_to_goal.png`
-- `UCS_start_to_goal.png`
-- `Astar_start_to_goal.png`
-- `COMPARE_start_to_goal.png` — side-by-side comparison of all three
+For each location pair tested, the script creates a dedicated folder with:
+- `BFS.png` — BFS path visualization
+- `UCS.png` — UCS path visualization  
+- `Astar.png` — A* path visualization
+- `COMPARE.png` — side-by-side comparison of all three algorithms
+
+Example output structure:
+```
+output/
+  ├── Sidi_Mabrouk_to_Bardo/
+  │   ├── BFS.png
+  │   ├── UCS.png
+  │   ├── Astar.png
+  │   └── COMPARE.png
+  └── [other location pairs]/
+```
 
 ---
 
-*École Supérieure en Sciences et Technologies de l'Informatique et du Numérique (ESTiN) — 1CS AI, PW 1*
+## Features
+
+✅ **Real OSM Data**: Downloads actual Constantine road network via OSMnx  
+✅ **Memory Optimized**: Uses parent-pointer dictionaries (O(n) instead of O(n²))  
+✅ **Automatic Geocoding**: Reverse geocodes coordinates to location names  
+✅ **Visual Comparison**: Side-by-side algorithm comparison charts  
+✅ **Performance Metrics**: Tracks path length, nodes expanded, and execution time  
+
+---
+
+*École Supérieure en Sciences et Technologies de l'Informatique et du Numérique (ESTiN) — 1CS AI, TP 1*
